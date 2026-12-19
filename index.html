@@ -71,7 +71,7 @@ function vLogin(){return `<div class="card"><h2>Login</h2><label>Email</label><i
 function vRegister(){return `<div class="card"><h2>Create account</h2><label>Full name</label><input id="fn"><label>Email</label><input id="em" type="email"><label>Password (min 8)</label><input id="pw" type="password"><button onclick="doReg()">Register</button></div>`}
 async function doLogin(){const {error}=await sb.auth.signInWithPassword({email:val("em"),password:document.getElementById("pw").value});if(error)return msg(error.message,1);location.hash="dash"}
 async function doReg(){const pw=document.getElementById("pw").value;if(!val("fn")||pw.length<8)return msg("Enter your name and a password of 8+ characters",1);
-  const {data,error}=await sb.auth.signUp({email:val("em"),password:pw,options:{data:{full_name:val("fn")}}});if(error)return msg(error.message,1);
+  const {data,error}=await sb.auth.signUp({email:val("em"),password:pw,options:{data:{full_name:val("fn")},emailRedirectTo:location.href.split("#")[0]}});if(error)return msg(error.message,1);
   if(data.session)location.hash="dash";else msg("Account created. Check your email to confirm, then login.")}
 async function doReset(){if(!val("em"))return msg("Type your email first",1);const {error}=await sb.auth.resetPasswordForEmail(val("em"),{redirectTo:location.href.split("#")[0]+"#account"});msg(error?error.message:"Reset link sent. Check your email.",!!error)}
 async function vDash(){
